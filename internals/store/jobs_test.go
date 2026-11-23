@@ -15,7 +15,6 @@ import (
 	"time"
 
 	"github.com/NripeshB/distributed_job_processing_system/internals/job"
-	"golang.org/x/tools/go/analysis/passes/waitgroup"
 )
 
 func openTestStore(t *testing.T) *PostgresStore {
