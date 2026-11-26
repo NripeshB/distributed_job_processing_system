@@ -124,6 +124,7 @@ func (s *PostgresStore) ClaimNext(ctx context.Context) (job.Job, error) {
         SELECT id
         FROM jobs
         WHERE status = 'pending'
+			AND run_after <=Now()
         ORDER BY created_at ASC, id ASC
         FOR UPDATE SKIP LOCKED
         LIMIT 1
